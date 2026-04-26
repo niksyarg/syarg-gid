@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tbilisi Heritage | Экскурсии с историком</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="navbar">
+<div class="logo">Tbilisi<span>History</span></div>
+<nav>
+<ul class="nav-links"> <li><a href="#tours" data-key="nav_tours">Маршруты</a></li>
+<li><a href="#about" data-key="nav_about">Обо мне</a></li>
+<li><a href="#booking" data-key="nav_book">Забронировать</a></li>
+</ul>
+</nav>
+<div class="lang-panel">
+<button class="lang-btn active" onclick="setLanguage('ru')">RU</button>
+<button class="lang-btn" onclick="setLanguage('ge')">GE</button>
+<button class="lang-btn" onclick="setLanguage('en')">EN</button>
+</div>
+</header>
+
+<section class="hero">
+<div class="video-container">
+<video autoplay muted loop playsinline class="bg-video">
+<source src="hero.mp4" type="video/mp4">
+</video>
+</div>
+<div class="hero-overlay"> <h1 data-key="hero_title">История Тбилиси: Взгляд Изнутри</h1>
+<p data-key="hero_subtitle">Профессиональные прогулки по городу с историком</p>
+<a href="#tours" class="cta-button" data-key="hero_btn">Начать путешествие</a>
+</div>
+</section>
+
+<section id="tours" class="tours-section">
+    <h2 class="section-title" data-key="tours_title">Авторские Маршруты</h2>
+    <div class="tours-grid">
+    <div class="tour-card">
+    <div class="tour-img" style="background-image: url('img/sololaki-tbilisi.webp');"></div>
+    <div class="tour-info">
+    <h3 data-key="tour1_name">Тайны Сололаки</h3>
+    <p data-key="tour1_desc">Аристократический Тифлис, парадные и истории великих семей.</p>
+    <div class="tour-meta">
+    <span class="price">50 GEL</span>
+    <span class="duration" data-key="duration_3h">3 Часа</span>
+    </div>
+    </div>
+    </div>
+    <div class="tour-card">
+    <div class="tour-img" style="background-image: url('img/Kala\,_Tbilisi1.jpeg');"></div>
+    <div class="tour-info">
+    <h3 data-key="tour2_name">Квемо Кала</h3>
+    <p data-key="tour2_desc">Древние кварталы, крепость Нарикала и старые легенды.</p>
+    <div class="tour-meta">
+    <span class="price">40 GEL</span>
+    <span class="duration" data-key="duration_2h">2 Часа</span>
+    </div>
+    </div>
+    </div>
+    </div>
+</section>
+
+<section id="about" class="about-section">
+ <div class="about-container">
+<div class="about-text">
+    <h2 data-key="about_title">Почему я?</h2>
+    <p data-key="about_p">Я историк, и для меня Тбилиси - это не просто город, а живой архив. Я помогу вам прочитать его страницы, скрытые от глаз обычных туристов.</p>
+</div>
+<div class="about-img" style="background-image: url('img/nik.jpg');"></div>
+ </div>
+</section>
+
+<section id="booking" class="booking-section">
+<h2 class="section-title" data-key="book_title">Забронировать прогулку</h2>
+<div class="booking-container">
+<div class="booking-card">
+<form id="tour-form">
+<label data-key="label_select_tour">Выберите маршрут</label>
+<select id="tour-select" required onchange="calculateTotal()">
+    <option value="50" data-key="tour1_name">Тайны Сололаки (50 GEL)</option>
+    <option value="40" data-key="tour2_name">Квемо Кала (40 GEL)</option>
+</select>
+
+<label data-key="label_date">Выберите дату и время</label>
+<select id="tour-date" required onchange="calculateTotal()">
+    <option value="2026-04-27 10:00">27 Апреля, 10:00</option>
+    <option value="2026-04-27 16:00">27 Апреля, 16:00</option>
+    <option value="2026-04-28 12:00">28 Апреля, 12:00</option>
+</select>
+
+<label data-key="label_people">Количество человек (макс. 10)</label>
+<div class="seats-status">
+    <input type="number" id="people-count" min="1" max="10" value="1" required oninput="calculateTotal()">
+    <span class="seats-left"><span data-key="left_label">Осталось мест:</span> <strong id="slots">10</strong></span>
+</div>
+
+<input type="text" id="user-name" placeholder="Ваше имя" required data-key="ph_name">
+<input type="email" id="user-email" placeholder="Ваш Email" required data-key="ph_email">
+<input type="tel" id="user-phone" placeholder="+995 ___ ___ ___" required data-key="ph_phone">
+
+<div class="total-box">
+    <span data-key="total_label">Итоговая сумма:</span>
+    <span class="total-amount"><strong id="total-price">50</strong> GEL</span>
+</div>
+
+<button type="submit" class="submit-btn" id="submit-btn" data-key="btn_send">Отправить заявку</button>
+</form>
+
+<div id="admin-panel" style="display:none; margin-top: 30px; padding: 20px; background: #333; border-radius: 10px;">
+    <h3 style="color: #b08d57;">Группы и места:</h3>
+    <div id="admin-data"></div>
+</div>
+
+</div>
+</div>
+</section>
+
+<footer class="footer">
+    <p>&copy; 2026 Nik Syarg | Professional History Guide in Tbilisi</p>
+</footer>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
